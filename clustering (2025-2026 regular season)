@@ -13,6 +13,14 @@ from sklearn.decomposition import PCA
 folder = Path.home() / "Desktop" / "PWHL_Data"
 df = pd.read_csv(folder / "clustering_data.csv")
 
+# 2025-26 regular season
+df = df[df["season"] == "2025-26"].copy()
+
+print(f"Number of skaters: {len(df)}")
+
+folder = folder / "2025-26_results"
+folder.mkdir(exist_ok=True)
+
 # features included
 features = [
     "goals_per_game",
